@@ -1,0 +1,101 @@
+patient_id,age,visit_date,chief_complaint,diagnosis,treatment_plan,follow_up_needed,insurance_status
+P-001,52,2024-02-14,diabetes follow-up,"Type 2 diabetes mellitus, without complications",Review glucose logs; continue metformin 500 mg twice daily; reinforce diet and exercise; order A1c if not in last 3 months,True,uninsured
+P-002,28,2024-03-22,cough and fever,acute bronchitis,"Supportive care; rest, fluids; azithromycin 500 mg on day 1 then 250 mg daily days 2-5; continue PRN acetaminophen/ibuprofen for fever",True,medicaid
+P-003,65,2024-05-10,hypertension follow-up,Essential hypertension,Lisinopril 5 mg daily; monitor blood pressure at home; reinforce low-sodium diet; schedule follow-up in 4 weeks,True,medicare
+P-004,42,2024-06-18,knee pain,Osteoarthritis of knee,Ibuprofen 600 mg every 6-8 hours as needed; knee brace; referral to physical therapy; home exercise program,True,uninsured
+P-005,36,2024-07-03,preventive care visit,Hyperlipidemia; preventive care/general wellness,Continue atorvastatin 20 mg nightly; order lipid panel; influenza vaccination administered; provide lifestyle counseling,False,private
+P-006,48,2024-08-29,asthma management follow-up,"Asthma, stable",Continue albuterol inhaler PRN; check inhaler technique; schedule spirometry if symptoms worsen; provide action plan,True,medicaid
+P-007,33,2024-09-11,anxiety symptoms,Generalized anxiety disorder,Start sertraline 50 mg daily; refer to counseling; provide crisis resources; follow up in 6 weeks to assess response and side effects,True,uninsured
+P-008,60,2024-10-05,chest tightness after meals,Gastroesophageal reflux disease (GERD),"Pantoprazole 20 mg daily; lifestyle modifications (elevate head of bed, avoid trigger foods); follow-up if symptoms persist",False,medicaid
+P-009,22,2024-11-19,urinary frequency and dysuria,Urinary tract infection,Nitrofurantoin 100 mg twice daily for 5 days; hydration; return if fever or symptoms worsen,True,uninsured
+P-010,70,2024-12-02,diabetes and hypertension follow-up,Type 2 diabetes mellitus with hypertension,Continue metformin 1000 mg twice daily; continue lisinopril; order A1c and basic metabolic panel; reinforce diet and exercise; schedule follow-up in 8 weeks,True,private
+P-011,28,2024-01-14,persistent cough for 2 weeks,acute bronchitis,"inhaled short-acting bronchodilator PRN, rest, fluids; return if fever or >3 weeks; smoker counseling offered",True,uninsured
+P-012,52,2024-03-22,hypertension follow-up,unclear/essential hypertension with controlled readings,continue lisinopril 10 mg daily; home blood pressure log; lifestyle counseling,True,medicaid
+P-013,64,2024-05-09,shortness of breath with exertion,stage I dyspnea; possible COPD ruled out; smoker noted,spirometry referral; education on inhaler technique if prescribed; Vaccination status reviewed,True,medicaid
+P-014,37,2024-06-18,new onset headaches and dizziness,tension-type headache; secondary causes ruled out,"NSAID PRN, hydration; sleep hygiene; stress management resources; follow-up if symptoms persist",True,uninsured
+P-015,22,2024-07-02,annual physical and preventive care,general health maintenance; vaccination up-to-date,routine physical exam; immunizations reviewed; dietary/exercise counseling,False,private
+P-016,45,2024-08-11,diabetes follow-up,"type 2 diabetes mellitus, stable",continue metformin 500 mg BID; review A1C results; nutrition referral,True,medicaid
+P-017,58,2024-09-27,knee pain after fall,moderate osteoarthritis; musculoskeletal strain,NSAID PRN; physical therapy referral; home exercises,True,medicare
+P-018,31,2024-10-06,upper respiratory infection,viral upper respiratory infection; no pneumonia,supportive care; decongestants; return if fever >38.5°C or shortness of breath,False,uninsured
+P-019,73,2024-11-19,chest tightness and palpitations,suspected angina; requires evaluation,ECG ordered; referral to cardiology; advise avoiding heavy exertion until evaluation,True,private
+P-020,41,2024-12-03,anxiety and sleep disturbance,generalized anxiety disorder; sleep disturbance,cognitive-behavioral strategies; consider Zoloft if persistent; follow-up with mental health services,True,medicaid
+P-021,34,2024-02-10,persistent cough,acute bronchitis,"Short course of cough suppressant, increased fluids, and an albuterol inhaler PRN if wheezing; advised rest and return if symptoms worsen.",True,uninsured
+P-022,58,2024-03-22,high blood pressure check,essential hypertension,Review home BP readings; initiate lisinopril 5 mg daily with plan to titrate; schedule follow-up in 6 weeks; discuss lifestyle changes.,True,medicaid
+P-023,42,2024-05-14,diabetes management follow-up,type 2 diabetes mellitus without complications,Metformin 500 mg twice daily; discuss diet/exercise; order A1C in 3 months; arrange diabetes education referral.,True,uninsured
+P-024,29,2024-06-03,ankle/knee strain after fall,sprain of knee with no fracture,"R.I.C.E. protocol, NSAID as tolerated for 3-5 days, elevation and mild activity as tolerated; follow-up not required unless worsens.",False,medicaid
+P-025,47,2024-07-19,preventive care—lipid screening,hyperlipidemia (screening indicated),Discuss lifestyle modification; order lipid panel; schedule follow-up to review results; consider starting statin if lipid results are elevated.,True,private
+P-026,65,2024-08-11,shortness of breath and COPD follow-up,chronic obstructive pulmonary disease,Inhaled long-acting bronchodilator prescribed; smoking cessation counseling; vaccination status reviewed; follow-up in 8 weeks.,True,medicare
+P-027,23,2024-09-02,anxiety symptoms,generalized anxiety disorder (screening positive),Brief in-clinic counseling; discuss coping strategies; referral to counseling services if symptoms persist; follow-up in 4 weeks.,False,private
+P-028,38,2024-10-30,fatigue and blurry vision,uncontrolled type 2 diabetes mellitus with obesity,Adjust metformin dose as needed; refer to nutritionist; provide education on glucose monitoring; schedule follow-up in 6 weeks.,True,medicaid
+P-029,52,2024-11-16,nasal congestion and sore throat,acute upper respiratory infection,Symptomatic care including saline irrigation; consider antibiotic if bacterial infection suspected after exam; advised rest and hydration; follow-up only if symptoms persist beyond 7-10 days.,False,uninsured
+P-030,71,2024-12-07,knee pain affecting mobility,osteoarthritis of the knee,"NSAID if tolerated, physical therapy referral, home exercise program; monitor for functional changes; follow-up in 6 weeks.",True,medicare
+P-031,29,2024-03-12,persistent cough,acute bronchitis,"Symptomatic care: rest, fluids, and OTC cough suppressant; if fever persists >72h or worsening, return for evaluation",True,uninsured
+P-032,52,2024-04-22,diabetes follow-up,"Type 2 diabetes mellitus, follow-up",Review glucose logs; adjust metformin dose as needed; reinforce diet and physical activity; schedule A1c in 3 months,True,medicaid
+P-033,67,2024-05-03,chest pain,chest wall strain,NSAID for pain as tolerated; ECG performed; monitor symptoms; return if pain worsens or new symptoms develop,True,medicare
+P-034,41,2024-06-18,fever and cough,acute upper respiratory infection,"Supportive care: fluids, rest, honey/lemon for cough; consider antibiotics if bacterial indicated",False,uninsured
+P-035,33,2024-07-07,annual physical exam,routine physical examination,Update preventive care; order routine labs as needed; counseling on lifestyle and vaccines; no acute issues,False,medicaid
+P-036,58,2024-08-11,blood pressure check,"hypertension, uncontrolled",Adjust antihypertensive regimen; discuss home BP monitoring; reinforce diet/weight management; schedule follow-up in 4 weeks,True,private
+P-037,22,2024-09-02,mental health check-in,generalized anxiety disorder,Crisis-safe plan discussed; refer to counseling; consider starter SSRI if symptoms persist; follow-up in 6 weeks,True,uninsured
+P-038,46,2024-10-20,low back pain,acute lumbar strain,NSAIDs as tolerated; refer to physical therapy; advise posture and activity modification,True,medicaid
+P-039,74,2024-11-05,shortness of breath,chronic obstructive pulmonary disease (COPD),Assess inhaler technique; optimize inhaled therapy; smoking cessation counseling; consider spirometry review,True,medicare
+P-040,18,2024-12-14,vaccination visit,preventive care: influenza vaccination,Administer influenza vaccine; provide education on prevention and hand hygiene; schedule routine annual preventive visit,False,private
+P-041,29,2024-02-15,persistent cough,Acute bronchitis,"Rest, fluids; azithromycin 500 mg day 1, then 250 mg daily for 4 days; monitor fever",True,uninsured
+P-042,52,2024-05-03,hypertension follow-up,"Hypertension, stage 2",Increase lisinopril to 20 mg daily; review home blood pressure log at next visit,True,medicaid
+P-043,66,2024-08-20,diabetes management visit,"Type 2 diabetes mellitus, uncontrolled",Metformin 500 mg twice daily; order A1C; refer to nutrition counseling,True,medicare
+P-044,41,2024-01-12,fever and sore throat,"Acute pharyngitis, likely viral","Supportive care, throat lozenges; fluids; return if fever persists",False,private
+P-045,34,2024-09-10,knee pain after outing,Knee strain,NSAIDs as needed; ice and rest; activity modification and physical therapy referral if persists,False,uninsured
+P-046,58,2024-04-22,shortness of breath,Acute bronchitis with COPD history,Albuterol inhaler as prescribed; smoking cessation counseling; monitor symptoms,True,medicaid
+P-047,23,2024-11-02,mental health screening for anxiety,"Generalized anxiety disorder, mild",Coping strategies discussed; consider counseling referral; follow-up as needed,False,private
+P-048,47,2024-03-28,flu-like symptoms,Viral syndrome/Infectious illness,Symptom relief; fluids; rest; advise antiviral only if high risk or within 48 hours (not started now),False,uninsured
+P-049,72,2024-06-14,annual preventive care visit,Hyperlipidemia; routine monitoring,Renew lipid-lowering therapy as indicated; schedule routine labs; reinforce diet and exercise,False,medicare
+P-050,39,2024-12-05,skin rash,Contact dermatitis,Topical corticosteroid; avoid known irritants; follow up if no improvement in 2 weeks,False,medicaid
+P-051,28,2024-02-14,persistent cough,"Acute bronchitis, likely viral","Encourage fluids, rest; albuterol inhaler PRN; consider OTC cough suppressant; provide handouts on red-flag symptoms",True,uninsured
+P-052,62,2024-03-03,diabetes management follow-up,"Type 2 diabetes mellitus, without acute complication",Metformin 500 mg twice daily; review blood sugar logs; order A1c test; reinforce diet and exercise plan,True,medicaid
+P-053,55,2024-04-22,hypertension check,Essential hypertension,Lisinopril 5 mg daily; home blood pressure monitoring; dietary sodium reduction counseling,True,private
+P-054,34,2024-05-10,eye irritation,Conjunctivitis (likely bacterial),Polymyxin-B/trimethoprim eye drops; explain hygiene and when to seek care if vision changes,False,uninsured
+P-055,41,2024-06-18,seasonal allergies,Allergic rhinitis,Intranasal corticosteroid spray; oral antihistamine; avoidance strategies; follow-up as needed,False,medicaid
+P-056,19,2024-07-29,ankle sprain from soccer,Sprain of ankle (lateral ligament),RICE protocol; NSAID as needed; referral to physical therapy if pain persists; crutch use as needed,True,uninsured
+P-057,63,2024-08-11,chronic back pain,Mechanical low back pain,NSAIDs PRN; home exercise program; consider physical therapy referral; assess for red flags at follow-up,True,medicare
+P-058,45,2024-09-02,shortness of breath on exertion,Acute bronchitis or reactive airway disease,Albuterol inhaler PRN; cough suppressant as needed; monitor for wheeze or chest tightness; follow-up if symptoms worsen,True,private
+P-059,29,2024-10-19,preventive care - immunizations,Influenza vaccination administered,Flu shot given today; counseling on routine preventive care and annual vaccines,False,uninsured
+P-060,61,2024-12-03,knee pain and stiffness,Knee osteoarthritis flare,NSAID as needed; reinforce low-impact exercises; PT referral if pain persists; follow-up in 6 weeks,True,private
+P-061,29,2024-01-15,persistent cough,Acute bronchitis,"Supportive care: fluids, rest; prescribed short course of cough suppressant as needed; advised follow-up if symptoms worsen",True,uninsured
+P-062,54,2024-02-22,diabetes follow-up,"Type 2 diabetes, stable",Continue metformin 500 mg twice daily; reinforce diet and activity plan; order A1C in 3 months,True,medicaid
+P-063,66,2024-03-10,annual physical preventive care,Essential hypertension with hyperlipidemia,"Begin statin therapy; counsel on diet, exercise; schedule lipid panel and blood pressure check in 3 months",True,medicare
+P-064,41,2024-04-28,knee pain after hike,Musculoskeletal strain of knee,"RICE, NSAIDs as needed; referral to physical therapy; encourage gradual return to activity",True,medicaid
+P-065,36,2024-05-12,shortness of breath and cough,Acute bronchitis,Albuterol as needed; supportive care; avoid irritants; follow-up if symptoms persist beyond 2 weeks,False,uninsured
+P-066,22,2024-06-03,mental health screening,Mild anxiety; adjustment-related mood concerns,Brief counseling resource referral; coping skills; consider follow-up with behavioral health if symptoms persist,True,private
+P-067,72,2024-07-19,hypertension management,Hypertension,Adjust antihypertensive regimen (increase amlodipine if tolerated); monitor BP; reinforce sodium reduction and weight management,True,medicare
+P-068,48,2024-08-30,annual well-woman preventive care,Obesity with counseling,Lifestyle counseling session; discuss nutrition and physical activity plan; schedule follow-up for weight management,False,private
+P-069,53,2024-09-11,back pain with intermittent numbness,Mechanical low back pain with radicular symptoms,NSAIDs as needed; physical therapy referral; advise posture and ergonomic strategies,True,medicaid
+P-070,85,2024-12-02,medication refill and memory concerns,Chronic dementia with safety concerns,Medication reconciliation; safety planning; arrange follow-up with primary care and caregiver support resources,True,medicare
+P-071,34,2024-02-14,persistent cough,acute bronchitis,"cough syrup as needed, rest, hydration; advise avoiding irritants",True,uninsured
+P-072,58,2024-03-03,chest tightness,hypertension with poor control,"adjust antihypertensive regimen, monitor blood pressure at home, schedule follow-up in 1 month",True,medicaid
+P-073,22,2024-04-22,skin rash,contact dermatitis,"topical corticosteroid cream, liberal moisturization, avoid known irritants; return if worsening",False,private
+P-074,46,2024-05-18,fatigue and increased thirst,type 2 diabetes follow-up,"assess and adjust metformin dose if tolerated, discuss diet and exercise, provide glucose log",True,uninsured
+P-075,62,2024-06-10,knee pain,osteoarthritis,"NSAIDs as appropriate, consider physical therapy referral, home exercise program",True,medicare
+P-076,29,2024-07-29,seasonal allergies,allergic rhinitis,"oral antihistamines, nasal corticosteroid spray, recommend environmental controls",False,medicaid
+P-077,40,2024-08-04,anxiety and sleep disturbance,generalized anxiety disorder,"refer to short-term psychotherapy, discuss possible medication if symptoms persist, sleep hygiene education",True,private
+P-078,55,2024-09-16,shortness of breath on exertion,COPD or reactive airways disease suspected,"order spirometry, prescribe short-acting bronchodilator PRN, smoking cessation counseling",True,medicaid
+P-079,18,2024-10-11,ankle sprain from sports,acute ankle sprain,"RICE, NSAIDs as needed, gradual return-to-activity plan",False,uninsured
+P-080,41,2024-12-02,lipid screening overdue,hyperlipidemia screening due,"order lipid panel, provide dietary counseling and follow-up to review results",False,private
+P-081,52,2024-01-14,increased blood pressure readings at home,"Hypertension, uncontrolled",Start/adjust antihypertensive therapy; review home blood pressure logs; dietary counseling; schedule follow-up in 6 weeks,True,medicaid
+P-082,28,2024-02-03,cough and sore throat for 4 days,Acute upper respiratory infection with bronchitis,Symptomatic care; fluids; consider short course of inhaled bronchodilator if wheeze; return if fever persists beyond 72 hours,False,uninsured
+P-083,63,2024-03-20,knee pain after hiking,Acute musculoskeletal strain of knee,"RICE, NSAIDs as tolerated, refer for physical therapy if pain persists >2 weeks",True,medicare
+P-084,44,2024-04-09,annual physical and preventive care,General healthy annual examination; mild hyperlipidemia noted,Lifestyle counseling; order lipid panel; consider statin depending on risk; immunizations up to date,False,private
+P-085,37,2024-05-07,wellness check for diabetes management,"Type 2 diabetes mellitus, controlled on metformin",Review glucose logs; reinforce diet/exercise plan; adjust diabetes education; arrange nutrition counseling,True,medicaid
+P-086,72,2024-06-21,shortness of breath on exertion,Chronic obstructive pulmonary disease (COPD) exacerbation suspected,Short course of bronchodilators; assess oxygen saturation; plan follow-up with primary care and pulmonology if symptoms worsen,True,medicare
+P-087,19,2024-07-11,skin rash on arms,Atopic dermatitis flare,Topical corticosteroid; skin care instructions; avoid triggers; follow-up if not improved in 2 weeks,True,uninsured
+P-088,55,2024-08-02,anxiety and sleep disturbance,"Generalized anxiety disorder, insomnia",Cognitive-behavioral strategies; consider referral to counseling; discuss sleep hygiene; follow-up in 4 weeks,True,private
+P-089,41,2024-09-16,persistent headaches,Tension-type headache,Lifestyle modification; OTC analgesics as needed; assess for red flags; refer for neurology if persistent,False,medicaid
+P-090,66,2024-11-05,hip stiffness and mobility difficulty,Osteoarthritis of the hip,NSAIDs as tolerated; physical therapy referral; assistive devices assessment; follow-up in 8 weeks,True,medicare
+P-091,34,2024-01-12,persistent cough,acute bronchitis,cough suppressant as needed; inhaler PRN; encourage fluids and rest. schedule follow-up if symptoms persist beyond 7 days.,True,uninsured
+P-092,58,2024-03-05,hypertension follow-up,essential hypertension,adjust antihypertensive regimen (lisinopril 5 mg daily); monitor blood pressure at home; reinforce DASH diet and activity.,True,medicaid
+P-093,22,2024-04-22,diabetes follow-up,type 2 diabetes mellitus,metformin 500 mg twice daily; arrange A1c in 3 months; provide nutrition and exercise counseling.,True,private
+P-094,45,2024-05-14,joint pain,osteoarthritis,NSAIDs PRN; physical therapy referral; encourage weight management and gentle exercise.,True,medicaid
+P-095,67,2024-07-08,chest discomfort,stable angina suspected; cardiac assessment planned,ECG today; start low-dose aspirin; nitroglycerin as needed; schedule cardiology follow-up and stress testing as indicated.,True,medicare
+P-096,31,2024-08-30,anxiety and sleep difficulty,generalized anxiety disorder,sertraline 50 mg daily; brief psychotherapy referral; sleep hygiene education; monitor response.,True,private
+P-097,52,2024-09-12,cough with fever,acute bronchitis; rule-out pneumonia if symptoms worsen,"azithromycin 500 mg day 1, then 250 mg days 2-5; acetaminophen/ibuprofen for fever; return if fever persists beyond 3 days.",True,uninsured
+P-098,19,2024-11-03,knee sprain from sports,left knee sprain,"RICE, NSAIDs as tolerated; physical therapy referral if swelling/pain persists; gradual return to activity.",True,medicaid
+P-099,64,2024-12-19,diabetes management,type 2 diabetes mellitus with suboptimal control,review/metformin 1000 mg twice daily; nutrition counseling; consider adding glucose monitoring plan; schedule follow-up in 6 weeks.,True,medicare
+P-100,38,2024-10-27,preventive care - lipid screening,hyperlipidemia screening,order lipid panel; reinforce heart-healthy lifestyle; schedule follow-up to discuss results.,False,private
