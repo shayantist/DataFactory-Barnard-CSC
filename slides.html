@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Own Data Factory</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1e1e2a; --bg-card: #282838; --gold: #e8c872; --gold-dim: #c4a44e;
+  --gold-glow: rgba(232,200,114,0.15); --cream: #f5edd6; --text: #e0ddd5;
+  --text-dim: #8a8780; --blue: #4a90d9; --purple: #9b59b6; --green: #5de880;
+  --orange: #f39c12; --red: #e85d5d; --teal: #1abc9c;
+}
+.reveal { font-family: 'Google Sans', 'Inter', sans-serif; color: var(--text); }
+.reveal .slide-background { background: var(--bg); }
+.reveal section { text-align: left; overflow: hidden; }
+.reveal .center { text-align: center; }
+.reveal h1,.reveal h2,.reveal h3 { font-family: 'Google Sans','Inter',sans-serif; color: var(--gold); font-weight:700; text-transform:none; letter-spacing:-0.02em; }
+.reveal h1 { font-size:2.4em; font-weight:900; }
+.reveal h2 { font-size:1.5em; }
+.reveal h3 { font-size:1.1em; color:var(--gold-dim); }
+.reveal p,.reveal li { font-size:0.7em; line-height:1.6; }
+.reveal strong { color:var(--gold); font-weight:700; }
+.reveal em { color:var(--cream); font-style:italic; }
+.reveal code { font-family:'JetBrains Mono',monospace; }
+.reveal pre { box-shadow:none; margin:0.3em 0; }
+.reveal pre code { padding:0.8em 1em; border-radius:10px; background:#12121f; border:1px solid #2a2a3e; font-size:0.6em; }
+.reveal table { font-size:0.6em; margin:0.3em auto; border-collapse:collapse; width:100%; }
+.reveal table th { background:var(--bg-card); color:var(--gold); padding:0.5em 0.7em; border-bottom:2px solid var(--gold-dim); text-align:left; }
+.reveal table td { padding:0.4em 0.7em; border-bottom:1px solid #2a2a3e; }
+.reveal table tr:hover td { background:var(--gold-glow); }
+.card { background:var(--bg-card); border-radius:14px; padding:0.9em 1.2em; border:1px solid #3a3a4e; }
+.pill { display:inline-block; padding:0.15em 0.6em; border-radius:20px; font-size:0.65em; margin:0.1em; font-weight:600; }
+.pill-gold { background:var(--gold-glow); color:var(--gold); border:1px solid var(--gold-dim); }
+.pill-blue { background:rgba(74,144,217,0.15); color:var(--blue); border:1px solid rgba(74,144,217,0.4); }
+.pill-purple { background:rgba(155,89,182,0.15); color:var(--purple); border:1px solid rgba(155,89,182,0.4); }
+.pill-teal { background:rgba(26,188,156,0.15); color:var(--teal); border:1px solid rgba(26,188,156,0.4); }
+.pill-green { background:rgba(93,232,128,0.1); color:var(--green); border:1px solid rgba(93,232,128,0.3); }
+.stat-row { display:flex; justify-content:space-around; text-align:center; margin:0.6em 0; gap:0.3em; }
+.stat-box { flex:1; }
+.big-number { font-size:2.2em; font-weight:900; color:var(--gold); line-height:1; }
+.stat-box .label { font-size:0.55em; color:var(--text-dim); margin-top:0.2em; }
+.flow { display:flex; align-items:center; justify-content:center; gap:0.4em; font-size:0.75em; margin:0.8em 0; flex-wrap:wrap; }
+.flow-box { background:var(--bg-card); border:1px solid #3a3a4e; border-radius:10px; padding:0.5em 0.9em; text-align:center; }
+.flow-arrow { color:var(--gold); font-size:1.3em; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
+.highlight-box { background:var(--gold-glow); border:1px solid var(--gold-dim); border-radius:10px; padding:0.5em 1em; }
+.subtle { font-size:0.6em; color:var(--text-dim); }
+.bg-gradient-purple { background:linear-gradient(135deg,#1e1e2a 0%,#2d1b4e 100%) !important; }
+.bg-gradient-blue { background:linear-gradient(135deg,#1e1e2a 0%,#1b2d4e 100%) !important; }
+.bg-gradient-warm { background:linear-gradient(135deg,#1e1e2a 0%,#3d2b1a 100%) !important; }
+.img-full { text-align:center; }
+.img-full img { max-width:95%; max-height:85vh; border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,0.5); }
+.chat { max-width:85%; margin:0 auto; }
+.chat-msg { display:flex; margin:0.4em 0; align-items:flex-end; gap:0.5em; }
+.chat-msg.user { justify-content:flex-end; }
+.chat-msg.ai { justify-content:flex-start; }
+.chat-bubble { padding:0.6em 1em; border-radius:14px; font-size:0.62em; max-width:70%; line-height:1.5; }
+.chat-msg.user .chat-bubble { background:var(--blue); color:white; border-bottom-right-radius:4px; }
+.chat-msg.ai .chat-bubble { background:var(--bg-card); color:var(--text); border:1px solid #3a3a4e; border-bottom-left-radius:4px; }
+.chat-msg.ai .chat-bubble.json-bubble { background:#12121f; border-color:var(--gold-dim); font-family:'JetBrains Mono',monospace; font-size:0.55em; white-space:pre; color:var(--cream); }
+.chat-avatar { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.7em; flex-shrink:0; }
+.chat-msg.user .chat-avatar { background:var(--blue); }
+.chat-msg.ai .chat-avatar { background:var(--bg-card); border:1px solid #3a3a4e; }
+.df-table { font-size:0.48em; width:100%; border-collapse:collapse; font-family:'JetBrains Mono',monospace; }
+.df-table th { background:var(--bg-card); color:var(--gold); padding:0.4em 0.5em; text-align:left; border-bottom:2px solid var(--gold-dim); }
+.df-table td { padding:0.3em 0.5em; border-bottom:1px solid #2a2a3e; }
+.df-label { font-family:'JetBrains Mono',monospace; font-size:0.5em; color:var(--text-dim); margin-bottom:0.3em; }
+/* Animated gold nodes */
+.gold-nodes { position:fixed; width:100vw; height:100vh; pointer-events:none; top:0; left:0; z-index:10; overflow:hidden; }
+.gold-node { position:absolute; width:12px; height:12px; background:var(--gold); border-radius:3px; transform:rotate(45deg); box-shadow:0 0 8px rgba(232,200,114,0.3); }
+@keyframes float1{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.5}50%{transform:rotate(45deg) translate(15px,-20px);opacity:.3}}
+@keyframes float2{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.3}50%{transform:rotate(45deg) translate(-10px,15px);opacity:.5}}
+@keyframes float3{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.4}50%{transform:rotate(45deg) translate(20px,10px);opacity:.25}}
+.gold-node.n1{top:8%;left:4%;animation:float1 8s ease-in-out infinite;width:14px;height:14px}
+.gold-node.n2{top:22%;left:2.5%;animation:float2 10s ease-in-out infinite 1s;width:10px;height:10px}
+.gold-node.n3{top:75%;left:3%;animation:float3 12s ease-in-out infinite 2s;width:8px;height:8px}
+.gold-node.n4{top:85%;left:6%;animation:float1 9s ease-in-out infinite 3s}
+.gold-node.n5{top:12%;right:5%;animation:float2 11s ease-in-out infinite .5s;width:14px;height:14px}
+.gold-node.n6{top:30%;right:3%;animation:float3 9s ease-in-out infinite 2.5s;width:10px;height:10px}
+.gold-node.n7{bottom:15%;right:7%;animation:float1 13s ease-in-out infinite 1.5s;width:11px;height:11px}
+.gold-node.n8{bottom:30%;right:4%;animation:float2 8s ease-in-out infinite 4s;width:8px;height:8px}
+
+
+/* Glow animations */
+@keyframes glowGold { 0%,100%{box-shadow:0 0 5px rgba(232,200,114,0.2)} 50%{box-shadow:0 0 20px rgba(232,200,114,0.4),0 0 40px rgba(232,200,114,0.1)} }
+@keyframes glowBlue { 0%,100%{box-shadow:0 0 5px rgba(74,144,217,0.2)} 50%{box-shadow:0 0 20px rgba(74,144,217,0.4),0 0 40px rgba(74,144,217,0.1)} }
+@keyframes glowPurple { 0%,100%{box-shadow:0 0 5px rgba(155,89,182,0.2)} 50%{box-shadow:0 0 20px rgba(155,89,182,0.4),0 0 40px rgba(155,89,182,0.1)} }
+@keyframes textGlow { 0%,100%{text-shadow:0 0 5px rgba(232,200,114,0.3)} 50%{text-shadow:0 0 15px rgba(232,200,114,0.6),0 0 30px rgba(232,200,114,0.2)} }
+.glow-gold { animation:glowGold 3s ease-in-out infinite; }
+.glow-blue { animation:glowBlue 3s ease-in-out infinite; }
+.glow-purple { animation:glowPurple 3s ease-in-out infinite; }
+.glow-text { animation:textGlow 3s ease-in-out infinite; }
+
+/* Dark fireflies for light-background SITN slides */
+.light-slide .gold-node { background: #8b6914; box-shadow: 0 0 10px rgba(139,105,20,0.5); }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="gold-nodes"><div class="gold-node n1"></div><div class="gold-node n2"></div><div class="gold-node n3"></div><div class="gold-node n4"></div><div class="gold-node n5"></div><div class="gold-node n6"></div><div class="gold-node n7"></div><div class="gold-node n8"></div></div>
+<div class="slides">
+
+<!-- ===== 1. TITLE ===== -->
+<section class="center">
+  <h1 style="margin-bottom:0.1em;" class="glow-text">Build Your Own<br>Data Factory</h1>
+  <p style="font-size:0.9em; color:var(--cream); font-weight:300;">AI Agents That Generate &amp; Validate Data</p>
+  <p class="fragment" style="font-size:0.65em; color:var(--text-dim);">(AKA teaching computers to make data and then yell at each other about it)</p>
+  <br>
+  <p style="font-size:0.65em; color:var(--text-dim);">Shayan Chowdhury<br>Barnard CSC &middot; April 15, 2026</p>
+</section>
+
+<!-- ===== 2. HOOK: Show of hands ===== -->
+<section class="center">
+  <h2 style="font-size:1.6em; text-align:center;">Quick show of hands</h2>
+  <div style="text-align:center; font-size:1em;">
+    <p class="fragment" style="margin:0.8em 0;">How many of you have asked an AI to help with something<br>and then spent more time fixing its output<br>than just doing it yourself?</p>
+    <p class="fragment" style="margin:0.8em 0; font-size:0.8em; color:var(--text-dim);">like pulling all the deadlines from a syllabus<br>so you can put them in your calendar</p>
+    <p class="fragment" style="margin:0.8em 0; color:var(--gold);">...and instead it gave you three paragraphs summarizing the syllabus?</p>
+  </div>
+  <br>
+  <p class="fragment" style="text-align:center; font-size:0.8em;">"If necessity is the mother of invention, laziness is the father"</p>
+  <p class="fragment" style="text-align:center; font-size:0.6em; color:var(--text-dim);">(we don't wanna wrangle the data, so let's make the computer do it for us <strong>better</strong>)</p>
+</section>
+
+<!-- ===== 3. HOOK: Prose chat ===== -->
+<section>
+  <h2>How we all use LLMs right now</h2>
+  <div class="chat">
+    <div class="chat-msg user"><div class="chat-bubble">Tell me about patient visits at a free clinic</div><div class="chat-avatar">👤</div></div>
+    <div class="chat-msg ai fragment"><div class="chat-avatar">🤖</div><div class="chat-bubble" style="animation:glowBlue 4s ease-in-out infinite;">Free clinics typically serve uninsured and underinsured patients. Common visits include chronic disease management such as diabetes and hypertension, respiratory infections, preventive care screenings, and mental health services. Many patients face significant barriers to accessing healthcare...</div></div>
+  </div>
+  <p class="fragment" style="text-align:center; margin-top:0.8em; font-size:0.75em;">Cool essay. <strong>But try putting that in a spreadsheet</strong></p>
+</section>
+
+<!-- ===== 4. HOOK: JSON chat ===== -->
+<section>
+  <h2>OK but what if you could do <em>this</em></h2>
+  <div class="chat">
+    <div class="chat-msg user"><div class="chat-bubble">Generate a patient visit record<br><span style="opacity:0.7; font-size:0.85em;">+ response_format = PatientVisit</span></div><div class="chat-avatar">👤</div></div>
+    <div class="chat-msg ai fragment"><div class="chat-avatar">🤖</div><div class="chat-bubble json-bubble" style="animation:glowGold 4s ease-in-out infinite;">{
+  <span style="color:var(--blue);">"patient_id"</span>: <span style="color:var(--green);">"P-042"</span>,
+  <span style="color:var(--blue);">"age"</span>: <span style="color:var(--orange);">34</span>,
+  <span style="color:var(--blue);">"chief_complaint"</span>: <span style="color:var(--green);">"persistent cough"</span>,
+  <span style="color:var(--blue);">"diagnosis"</span>: <span style="color:var(--green);">"acute bronchitis"</span>,
+  <span style="color:var(--blue);">"insurance_status"</span>: <span style="color:var(--green);">"uninsured"</span>,
+  <span style="color:var(--blue);">"follow_up_needed"</span>: <span style="color:var(--orange);">true</span>
+}</div></div>
+  </div>
+  <p class="fragment" style="text-align:center; margin-top:0.5em; font-size:0.6em; color:var(--text-dim);">this is a real Python object, so you can do <strong>person.age + 10</strong> and it works</p>
+</section>
+
+<!-- ===== 5. HOOK: Table ===== -->
+<section>
+  <h2>and then scale it to a whole table</h2>
+  <p class="df-label">pd.DataFrame([p.model_dump() for p in people_group.people])</p>
+  <table class="df-table"><thead><tr><th></th><th>patient_id</th><th>age</th><th>chief_complaint</th><th>diagnosis</th><th>insurance</th><th>follow_up</th></tr></thead><tbody>
+    <tr><td style="color:var(--text-dim);">0</td><td>P-042</td><td>34</td><td>persistent cough</td><td>acute bronchitis</td><td>uninsured</td><td>True</td></tr>
+    <tr><td style="color:var(--text-dim);">1</td><td>P-087</td><td>56</td><td>chest pain</td><td>angina pectoris</td><td>medicare</td><td>True</td></tr>
+    <tr><td style="color:var(--text-dim);">2</td><td>P-103</td><td>28</td><td>anxiety, insomnia</td><td>generalized anxiety</td><td>medicaid</td><td>True</td></tr>
+    <tr><td style="color:var(--text-dim);">3</td><td>P-215</td><td>42</td><td>diabetes follow-up</td><td>type 2 diabetes</td><td>medicaid</td><td>True</td></tr>
+    <tr><td style="color:var(--text-dim);">4</td><td>P-331</td><td>71</td><td>knee pain</td><td>osteoarthritis</td><td>medicare</td><td>False</td></tr>
+  </tbody></table>
+  <p style="text-align:center; margin-top:0.3em; font-size:0.75em;">one API call → typed, validated, structured <strong>table of data</strong></p>
+  <p class="fragment" style="text-align:center; margin-top:-0.3em; font-size:0.75em;"><strong>that's what we're building today</strong></p>
+</section>
+
+<!-- ===== 6. OUTLINE ===== -->
+<section class="bg-gradient-warm">
+  <h2 style="font-size:1.4em; margin-bottom:0.5em;">What we're covering</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6em;">
+    <div class="card" style="padding:0.6em 0.9em;"><p style="margin:0;"><span style="color:var(--gold); font-size:1.2em; font-weight:900;">01: </span> <strong style="font-size:1.2em;">AI 🤝 Data</strong></p><p style="margin:0.1em 0 0 0; font-size:0.6em; color:var(--text-dim);">What AI actually is under the hood, and why data is always the bottleneck</p></div>
+    <div class="card" style="padding:0.6em 0.9em;"><p style="margin:0;"><span style="color:var(--gold); font-size:1.2em; font-weight:900;">02: </span> <strong style="font-size:1em;">Case Studies From My Work</strong></p><p style="margin:0.1em 0 0 0; font-size:0.6em; color:var(--text-dim);">COVID response in Bangladesh, cancer research at Harvard, humanitarian aid with Reach4Help</p></div>
+    <div class="card" style="padding:0.6em 0.9em;"><p style="margin:0;"><span style="color:var(--gold); font-size:1.2em; font-weight:900;">03: </span> <strong style="font-size:1.2em;">The Pattern</strong></p><p style="margin:0.1em 0 0 0; font-size:0.6em; color:var(--text-dim);">The same generate-validate-improve loop kept showing up across all of these</p></div>
+    <div class="card" style="padding:0.6em 0.9em;"><p style="margin:0;"><span style="color:var(--gold); font-size:1.2em; font-weight:900;">04: </span> <strong style="font-size:1.2em;">Workshop</strong></p><p style="margin:0.1em 0 0 0; font-size:0.6em; color:var(--text-dim);">Build that pipeline yourself, hands-on in a Colab notebook</p></div>
+  </div>
+</section>
+
+<!-- ===== 7. ABOUT ME ===== -->
+<section data-auto-animate>
+  <h2 style="font-size: 1.25em;" data-id="about">a bit about myself</h2>
+  <div style="display:flex; gap:1em;">
+    <div style="flex:0.65;">
+      <ul style="font-size:0.78em; line-height:2.1; list-style:none; padding:0;">
+        <li class="fragment" data-fragment-index="1"><strong>CS + Public Policy</strong> @ Columbia</li>
+        <li class="fragment" data-fragment-index="2"><strong>AI + Medicine Research</strong> @ Harvard Med</li>
+        <li class="fragment" data-fragment-index="3"><strong>CTO</strong> @ DXG Foundation <span style="font-size:0.75em; color:var(--text-dim);">(Gates Foundation-funded)</span></li>
+        <li class="fragment" data-fragment-index="4"><strong>Executive Director &amp; Founder</strong> @ Reach4Help <span style="font-size:0.75em; color:var(--text-dim);">(38+ countries)</span></li>
+        <li class="fragment" data-fragment-index="5">
+          <span class="pill pill-gold">NeurIPS</span>
+          <span class="pill pill-blue">ACL</span>
+          <span class="pill pill-purple">Nature Comms</span>
+          <span class="pill pill-teal">IEEE</span>
+        </li>
+        <li class="fragment" data-fragment-index="6" style="color:var(--text-dim);">Previously:
+          <span class="pill pill-blue">🏛️ Bangladesh gov't</span>
+          <span class="pill pill-green">💻 Google</span>
+          <span class="pill pill-teal">🇺🇳 Rohingya refugee camps w/ UN</span>
+          <span class="pill pill-purple">🔬 Nobel Laureate Joachim Frank's lab</span>
+        </li>
+        <li class="fragment" data-fragment-index="7" style="color:var(--text-dim);">Also for fun:
+          <span class="pill" style="background:rgba(232,93,93,0.15); color:var(--red); border:1px solid rgba(232,93,93,0.4);">💃 Orchesis</span>
+          <span class="pill" style="background:rgba(243,156,18,0.15); color:var(--orange); border:1px solid rgba(243,156,18,0.4);">🇧🇩 Club Bangla</span>
+          <span class="pill pill-teal">🎤 Columbia Pops</span>
+          <span class="pill pill-purple">🎶 Choir</span>
+          <span class="pill pill-blue">✍️ Spectator</span>
+          <span class="pill pill-gold">🎸 guitar</span>
+          <span class="pill pill-green">🎮 avid video gamer</span>
+        </li>
+      </ul>
+    </div>
+    <!-- Photo collage: 3 rows of 3, photos appear with matching bullets -->
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:0; justify-content:flex-start; margin-top:-2em;">
+
+      <!-- Row 1: Columbia + Reach4Help + Bangladesh (bullets 1, 4, 6) -->
+      <div style="display:flex; gap:0.25em;">
+        <div class="fragment" data-fragment-index="1" style="flex:1; min-width:0; transform:rotate(-1deg);">
+          <img src="img/columbia.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">columbia.png</span></div> -->
+        </div>
+        <div class="fragment" data-fragment-index="4" style="flex:1; min-width:0; transform:rotate(1.5deg);">
+          <img src="img/reach4help.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">reach4help.png</span></div> -->
+        </div>
+        <div class="fragment" data-fragment-index="6" style="flex:1; min-width:0; transform:rotate(-0.5deg);">
+          <img src="img/bangladesh-govt.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">bangladesh-govt.png</span></div> -->
+        </div>
+      </div>
+
+      <!-- Row 2: UN + Columbia Pops + Orchesis (bullets 6, 7) -->
+      <div style="display:flex; gap:0.5em; margin-top:-2em; position:relative; z-index:2;">
+        <div class="fragment" data-fragment-index="6" style="flex:1; min-width:0; transform:rotate(1deg);">
+          <img src="img/un-refugee.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">un-refugee.png</span></div> -->
+        </div>
+        <div class="fragment" data-fragment-index="7" style="flex:1; min-width:0; transform:rotate(-1deg);">
+          <img src="img/columbia-pops.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">columbia-pops.png</span></div> -->
+        </div>
+        <div class="fragment" data-fragment-index="7" style="flex:1; min-width:0; transform:rotate(1.5deg);">
+          <img src="img/orchesis.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">orchesis.png</span></div> -->
+        </div>
+      </div>
+
+      <!-- Row 3: Club Bangla + Guitar + Spectator (bullet 7) -->
+      <div style="display:flex; gap:0.5em; margin-top:-2em; position:relative; z-index:3;" class="fragment" data-fragment-index="7">
+        <div style="flex:1; min-width:0; transform:rotate(-1.5deg);">
+          <img src="img/club-bangla.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">club-bangla.png</span></div> -->
+        </div>
+        <div style="flex:1; min-width:0; transform:rotate(2deg);">
+          <img src="img/guitar.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">guitar.png</span></div> -->
+        </div>
+        <div style="flex:1; min-width:0; transform:rotate(-0.5deg);">
+          <img src="img/spectator.png" style="border-radius:6px; width:100%; aspect-ratio:9/10; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.6);">
+          <!-- <div class="card" style="aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;"><span style="font-size:0.45em; color:var(--text-dim);">spectator.png</span></div> -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. AI EVERYDAY (IMAGE COLLAGE) ===== -->
+<section class="img-full center">
+  <h2 style="text-align:center; font-size:1.3em;">AI is everywhere</h2>
+  <p class="fragment" style="text-align:center; font-size:0.8em;">even if you don't use ChatGPT</p>
+  <div style="position:relative; height:450px; margin:0 auto; max-width:900px;">
+    <img class="fragment" src="img/ai-collage-5.png" style="position:absolute; left:0; top:0; width:40%; border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.4); transform:rotate(-2deg); z-index:1;">
+    <img class="fragment" src="img/ai-collage-4.png" style="position:absolute; right:0; top:0; width:55%; border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.4); transform:rotate(1deg); z-index:2;">
+    <img class="fragment" src="img/ai-collage-1.png" style="position:absolute; left:5%; bottom:0; width:40%; border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.4); transform:rotate(1.5deg); z-index:3;">
+    <img class="fragment" src="img/ai-collage-2.png" style="position:absolute; left:30%; bottom:5%; width:25%; border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.4); transform:rotate(-1deg); z-index:4;">
+    <img class="fragment" src="img/ai-collage-3.png" style="position:absolute; right:5%; bottom:0; width:40%; border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.4); transform:rotate(2deg); z-index:5;">
+  </div>
+</section>
+
+<!-- ===== 9. UNDER THE HOOD + WHAT'S THE DEAL ===== -->
+<section>
+  <h2>Under the hood:</h2>
+  <div style="display:flex; gap:1.5em; align-items:flex-start;">
+    <div style="flex:1;">
+      <ul style="font-size:0.75em;">
+        <li class="fragment" data-fragment-index="1">In a nutshell, AI is <strong>glorified trial-and-error</strong> that somehow convinced the world it's worth >$600B<br><span style="font-size:0.8em; color:var(--text-dim);">(Nvidia gives OpenAI money, OpenAI buys Nvidia GPUs, Nvidia's stock goes up, repeat, AI bubble go brrr)</span></li>
+        <li class="fragment" data-fragment-index="2">AKA <strong style="color:var(--cream);">the art of failing upwards until your computer accidentally becomes a genius</strong></li>
+        <li class="fragment" data-fragment-index="3">BUT on a serious note, AI is the science of creating <strong>intelligent machines</strong> that learn and <strong>solve problems</strong>, sometimes really important ones</li>
+        <li class="fragment" data-fragment-index="4">Really good at what humans are good/bad at: <strong>processing data</strong></li>
+        <li class="fragment" data-fragment-index="5">In <strong>healthcare</strong> (my field): hospital systems overburdened, AI can <strong>crunch all that data</strong> to make a huge difference in people's lives</li>
+      </ul>
+    </div>
+    <div style="flex:1;" class="fragment" data-fragment-index="2">
+      <img src="img/reddit-meme.png" style="border-radius:12px; width:100%; box-shadow:0 4px 15px rgba(0,0,0,0.4);">
+      <p style="text-align:right; font-size:0.5em; color:var(--text-dim);">ty reddit</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11-12. DATA PROBLEM ===== -->
+<section data-auto-animate>
+  <div style="display:flex; align-items:center; justify-content:center; height:65vh; flex-direction:column;">
+    <h2 style="font-size:2em; text-align:center;">Four different jobs</h2>
+    <h2 data-id="thread" class="fragment" style="font-size:2em; text-align:center; color:var(--cream);">One consistent problem</h2>
+  </div>
+</section>
+
+<section data-auto-animate>
+  <h2 data-id="thread" style="font-size:1.1em; color:var(--cream);">One consistent problem</h2>
+  <table style="font-size:0.56em;">
+    <thead><tr><th style="width:18%;">Where</th><th style="width:40%;">What I was trying to do</th><th>The data situation</th></tr></thead>
+    <tbody>
+      <tr class="fragment"><td><strong>Bangladesh</strong><br><span class="subtle">COVID response (post-HS)</span></td><td>Resource allocation: send doctors + ventilators across a country of 171M people</td><td>Fragmented reports from 600+ hospitals, all in different formats</td></tr>
+      <tr class="fragment"><td><strong>Harvard Med</strong><br><span class="subtle">Cancer research</span></td><td>Train AI models to flag cancer risk from clinical notes</td><td>Clinicians don't have time to label data for training</td></tr>
+      <tr class="fragment"><td><strong>Reach4Help</strong><br><span class="subtle">Disaster response in 38+ countries</span></td><td>Help people find food, medicine, and shelter during disasters</td><td>Crowdsourced, messy, always out of date</td></tr>
+      <tr class="fragment"><td><strong>DXG / Gates</strong><br><span class="subtle">AI for policymaking</span></td><td>Design data-driven policies for gov'ts (e.g. mobile banking for Nigerian women who can't open bank accounts, by studying what worked in India, Indonesia, and Kenya)</td><td>Answers exist across 8000+ pages of policy docs from dozens of countries, citizen interviews, expert opinions, etc.</td></tr>
+    </tbody>
+  </table>
+  <p class="fragment" style="text-align:center; margin-top:0.2em; font-size:0.75em;">
+    In each case the data existed, but <strong>getting it into a usable form was the hard part</strong>
+  </p>
+  <p class="fragment" style="text-align:center; margin-top:-0.5em; font-size:0.7em; color:var(--text-dim);">let's see that in action</p>
+</section>
+
+<!-- ===== 13. BANGLADESH: JHU Stats ===== -->
+<section data-background-image="img/sitn-full/slide-08.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== 14. BANGLADESH: 3 Waves ===== -->
+<section data-background-image="img/sitn-full/slide-09.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== 15. BANGLADESH: Syndromic Surveillance ===== -->
+<section data-background-image="img/sitn-full/slide-10.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== 16. BANGLADESH: Contact Tracing ===== -->
+<section data-background-image="img/sitn-full/slide-11.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== 17. BANGLADESH: Hospital Capacity ===== -->
+<section data-background-image="img/sitn-full/slide-12.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== 18. BANGLADESH: Dashboard ===== -->
+<section data-background-image="img/sitn-full/slide-13.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== 19. PIPELINE ===== -->
+<section data-background-image="img/sitn-full/slide-14.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== HARVARD ===== -->
+<section class="bg-gradient-purple">
+  <h2 style="font-size:1.2em; margin-bottom:0.1em;">OK so that's messy data, what about <em>barely any</em>?</h2>
+  <p style="font-size:0.65em; color:var(--text-dim); margin:0 0 0.6em 0;"><span class="pill pill-gold" style="font-size:0.85em;">Research @ Harvard Med School / Dana-Farber Cancer Institute, accepted to NeurIPS ML4H 2024</span></p>
+  <div style="display:flex; gap:1.5em;">
+    <div style="flex:2;">
+      <p class="fragment" style="font-size:0.78em; margin:0 0 0.6em 0;">Training clinical AI requires annotated data + getting doctors to label is <strong>expensive, slow, doesn't scale</strong></p>
+      <p class="fragment" style="font-size:0.78em; margin:0 0 0.6em 0;">So, we took <strong>10 labeled examples</strong>, generated synthetic clinical data, iteratively improved it</p>
+      <p class="fragment" style="font-size:0.78em; margin:0 0 0.6em 0;">Model trained on synthetic data <strong>outperformed one trained on 595 doctor-labeled examples</strong> + clinicians couldn't tell the synthetic data from real</p>
+      <p class="fragment" style="font-size:0.72em; margin:0; color:var(--cream);">That <strong>iterative generate-validate-improve loop</strong> is what we're building today!</p>
+    </div>
+    <div style="flex:1;">
+      <img src="img/neurips-ml4h-paper.png" style="width:100%; border-radius:6px; box-shadow:0 4px 15px rgba(0,0,0,0.4);">
+    </div>
+  </div>
+</section>
+
+<!-- ===== R4H INTRO ===== -->
+<section data-background-image="img/sitn-full/slide-15.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== R4H: MONU STORY ===== -->
+<section data-background-image="img/sitn-full/slide-16.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== R4H: INDIA IMPACT ===== -->
+<section data-background-image="img/sitn-full/slide-17.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== R4H: GLOBE ===== -->
+<section data-background-image="img/sitn-full/slide-18.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== R4H: TEAM ===== -->
+<section data-background-image="img/sitn-full/slide-19.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== R4H: SUPPORTERS ===== -->
+<section data-background-image="img/sitn-full/slide-20.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== R4H: GET INVOLVED ===== -->
+<section data-background-image="img/sitn-full/slide-21.png" data-state="light-slide" data-background-size="contain" data-background-color="#1e1e2a" data-background-position="center" data-transition="slide">
+</section>
+
+<!-- ===== WRAP-UP: COMMON PATTERN ===== -->
+<section>
+  <h2 style="font-size: 1em;">Putting them altogether: different problem, same pattern</h2>
+  <div class="fragment" style="font-size:0.65em; text-align:center; margin-top:1.2em;">
+    <span class="pill pill-blue">Bangladesh</span> messy reports → structured dashboards → policy<br>
+    <span class="pill pill-purple">Harvard</span> scarce labels → synthetic gen → better models<br>
+    <span class="pill pill-teal">Reach4Help</span> crowdsourced data → verified records → aid delivery<br>
+    <span class="pill pill-green">DXG</span> PDFs → extraction → policy analysis
+  </div>
+  <div class="flow" style="margin-top:1.2em; font-size:0.85em;">
+    <div class="flow-box fragment glow-blue" style="border-color:var(--blue);"><strong style="color:var(--blue);">Generator</strong><br><span style="font-size:0.75em; color:var(--text-dim)">creates structured data</span></div>
+    <div class="flow-arrow fragment">→</div>
+    <div class="flow-box fragment glow-purple" style="border-color:var(--purple);"><strong style="color:var(--purple);">Validator</strong><br><span style="font-size:0.75em; color:var(--text-dim)">checks quality + realism</span></div>
+    <div class="flow-arrow fragment">→</div>
+    <div class="flow-box fragment glow-gold" style="border-color:var(--gold);"><strong>Feedback</strong><br><span style="font-size:0.75em; color:var(--text-dim)">correct + repeat</span></div>
+  </div>
+</section>
+
+<!-- ===== HOW IT STARTED ===== -->
+<section class="bg-gradient-warm">
+  <h2>How it started</h2>
+  <div style="display:flex; gap:1em; margin-top:0.5em; align-items:center;">
+    <div style="flex:1;"><img src="img/how-it-started-minecraft.png" style="width:100%; height:380px; object-fit:cover; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.4);"></div>
+    <div style="flex:1;"><img src="img/how-it-started-game.png" style="width:100%; height:380px; object-fit:cover; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.4);"></div>
+  </div>
+</section>
+
+<!-- ===== HOW IT'S GOING ===== -->
+<section class="bg-gradient-warm">
+  <h2 style="color:var(--cream);">How it's going</h2>
+  <div style="display:flex; gap:1em; position:relative;">
+    <div style="flex:1;"><img src="img/how-its-going-nature-comms.png" style="width:100%; height:380px; object-fit:cover; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.4);"></div>
+    <div style="flex:1;"><img src="img/how-its-going-presenting.png" style="width:100%; height:380px; object-fit:cover; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.4);"></div>
+    <div class="fragment" style="position:absolute; bottom:8%; left:10%; right:10%; background:rgba(30,30,42,0.92); border:2px solid var(--gold); border-radius:12px; padding:0.6em; text-align:center; z-index:5;">
+      <p style="font-size:0.8em; margin:0;"><strong>Yes, a video game addiction CAN lead to a meaningful career!</strong></p>
+      <p style="font-size:0.7em; margin:0; color:var(--text-dim);">(sorta...)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALLBACK: Table ===== -->
+<section>
+  <h2>Remember this from 25 minutes ago?</h2>
+  <p class="df-label">pd.DataFrame([p.model_dump() for p in people_group.people])</p>
+  <table class="df-table"><thead><tr><th></th><th>patient_id</th><th>age</th><th>chief_complaint</th><th>diagnosis</th><th>insurance</th><th>follow_up</th></tr></thead><tbody>
+    <tr><td style="color:var(--text-dim);">0</td><td>P-042</td><td>34</td><td>persistent cough</td><td>acute bronchitis</td><td>uninsured</td><td>True</td></tr>
+    <tr><td style="color:var(--text-dim);">1</td><td>P-087</td><td>56</td><td>chest pain</td><td>angina pectoris</td><td>medicare</td><td>True</td></tr>
+    <tr><td style="color:var(--text-dim);">2</td><td>P-103</td><td>28</td><td>anxiety, insomnia</td><td>generalized anxiety</td><td>medicaid</td><td>True</td></tr>
+    <tr><td style="color:var(--text-dim);">3</td><td>P-215</td><td>42</td><td>diabetes follow-up</td><td>type 2 diabetes</td><td>medicaid</td><td>True</td></tr>
+    <tr><td style="color:var(--text-dim);">4</td><td>P-331</td><td>71</td><td>knee pain</td><td>osteoarthritis</td><td>medicare</td><td>False</td></tr>
+  </tbody></table>
+  <p class="fragment" style="text-align:center; margin-top:0.8em; font-size:0.9em;"><strong>let's go build it</strong></p>
+</section>
+
+<!-- ===== 33. LET'S GO ===== -->
+<section class="center">
+  <h1 style="font-size:2.2em;" class="glow-text">alright, let's build something</h1>
+  <br>
+  <div class="card glow-gold" style="display:inline-block; padding:0.8em 1.8em; text-align:center; border-color:var(--gold);">
+    <p style="margin:0; font-size:0.6em; color:var(--text-dim);">open the notebook</p>
+    <p style="margin:0.2em 0;"><a href="https://colab.research.google.com/github/shayantist/DataFactory-Barnard-CSC/blob/main/notebook.ipynb" style="color:var(--blue); font-size:1em;" target="_blank">Open in Colab →</a></p>
+    <img src="img/qr-code.png" style="width:120px; margin-top:0.5em; border-radius:4px;">
+  </div>
+  <p style="font-size:0.55em; color:var(--text-dim); margin-top:1.5em;">github.com/shayantist/DataFactory-Barnard-CSC</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+Reveal.initialize({ hash:true, center:false, transition:'slide', backgroundTransition:'slide', transitionSpeed:'default', autoAnimateDuration:0.5, autoAnimateEasing:'ease-out', width:1200, height:700, margin:0.06, plugins:[RevealHighlight] });
+</script>
+</body>
+</html>
